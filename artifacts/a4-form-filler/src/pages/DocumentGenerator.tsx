@@ -179,14 +179,10 @@ function buildStandaloneHtml(d: DocumentData): string {
     <tr>
       <td style="border:none;vertical-align:top;">
         <table style="border-collapse:collapse;font-size:11px;">
-          <tr>
-            <td style="border:1px solid #000;padding:4px 8px;vertical-align:top;width:110px;"><b>Reg. No.:</b><br/><span style="font-family:monospace;">${esc(formatEnlistmentCode(d.enlistmentSerial, d.fiscalYear)) || '&hellip;&hellip;&hellip;&hellip;&hellip;'}</span></td>
-            <td style="border:1px solid #000;padding:4px 8px;vertical-align:top;width:140px;"><b>PAN No.:</b><br/><span style="font-family:monospace;">${esc(d.panNo) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</span></td>
-          </tr>
-          <tr>
-            <td style="border:1px solid #000;padding:4px 8px;vertical-align:top;"><b>GST IN No.:</b><br/><span style="font-family:monospace;">${esc(d.gstNo) || '&hellip;&hellip;&hellip;&hellip;&hellip;'}</span></td>
-            <td style="border:1px solid #000;padding:4px 8px;vertical-align:top;"><b>Mob No.:</b><br/>${esc(d.phone) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td>
-          </tr>
+          <tr><td style="border:1px solid #000;padding:2px 6px;font-weight:bold;width:80px;">Reg. No.:</td><td style="border:1px solid #000;padding:2px 6px;font-family:monospace;width:150px;">${esc(formatEnlistmentCode(d.enlistmentSerial, d.fiscalYear)) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
+          <tr><td style="border:1px solid #000;padding:2px 6px;font-weight:bold;">PAN No.:</td><td style="border:1px solid #000;padding:2px 6px;font-family:monospace;">${esc(d.panNo) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
+          <tr><td style="border:1px solid #000;padding:2px 6px;font-weight:bold;">GST IN No.:</td><td style="border:1px solid #000;padding:2px 6px;font-family:monospace;">${esc(d.gstNo) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
+          <tr><td style="border:1px solid #000;padding:2px 6px;font-weight:bold;">Mob No.:</td><td style="border:1px solid #000;padding:2px 6px;">${esc(d.phone) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
         </table>
       </td>
       <td style="border:none;text-align:right;vertical-align:top;">
@@ -518,28 +514,24 @@ export default function DocumentGenerator() {
 
           {/* Top Info: PAN/GST/Mob box LEFT, seal image RIGHT */}
           <div className="flex justify-between items-start mb-5">
-            {/* Left: 2-column boxed grid */}
+            {/* Left: particulars | details — 4-row × 2-col */}
             <table className="border border-black border-collapse text-[11px]">
               <tbody>
                 <tr>
-                  <td className="border border-black px-2.5 py-1 align-top w-[120px]">
-                    <div className="font-bold">Reg. No.:</div>
-                    <div className="font-mono tracking-wider mt-0.5">{enlistmentCode || '………………'}</div>
-                  </td>
-                  <td className="border border-black px-2.5 py-1 align-top w-[150px]">
-                    <div className="font-bold">PAN No.:</div>
-                    <div className="font-mono tracking-wider mt-0.5">{data.panNo || '………………………'}</div>
-                  </td>
+                  <td className="border border-black px-2 py-0.5 font-bold w-[90px]">Reg. No.:</td>
+                  <td className="border border-black px-2 py-0.5 font-mono tracking-wider w-[160px]">{enlistmentCode || '………………………'}</td>
                 </tr>
                 <tr>
-                  <td className="border border-black px-2.5 py-1 align-top">
-                    <div className="font-bold">GST IN No.:</div>
-                    <div className="font-mono tracking-wider mt-0.5">{data.gstNo || '………………'}</div>
-                  </td>
-                  <td className="border border-black px-2.5 py-1 align-top">
-                    <div className="font-bold">Mob No.:</div>
-                    <div className="mt-0.5">{data.phone || '………………………'}</div>
-                  </td>
+                  <td className="border border-black px-2 py-0.5 font-bold">PAN No.:</td>
+                  <td className="border border-black px-2 py-0.5 font-mono tracking-wider">{data.panNo || '………………………'}</td>
+                </tr>
+                <tr>
+                  <td className="border border-black px-2 py-0.5 font-bold">GST IN No.:</td>
+                  <td className="border border-black px-2 py-0.5 font-mono tracking-wider">{data.gstNo || '………………………'}</td>
+                </tr>
+                <tr>
+                  <td className="border border-black px-2 py-0.5 font-bold">Mob No.:</td>
+                  <td className="border border-black px-2 py-0.5">{data.phone || '………………………'}</td>
                 </tr>
               </tbody>
             </table>
