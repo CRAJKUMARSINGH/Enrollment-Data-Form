@@ -223,13 +223,12 @@ function buildStandaloneHtml(d: DocumentData): string {
         <div style="height:36px;"></div>
         <div style="font-weight:bold;">Executive Engineer</div>
         <div style="font-weight:bold;">P.W.D. District Div.- II Udaipur</div>
-        <div style="margin-top:5px;"><b>Date:-</b> ${esc(d.signatureDate)}</div>
       </td>
     </tr>
   </table>
 
   <div style="font-size:11px;">
-    <div><b>No:-</b></div>
+    <div><b>No:-</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Date:-</b> ${esc(d.signatureDate)}</div>
     <div style="margin-top:4px;"><b>Copy Submitted to:-</b></div>
     <div style="margin-top:3px;line-height:1.7;">${copyHtml}</div>
     <div style="text-align:right;margin-top:10px;font-weight:bold;">
@@ -684,15 +683,15 @@ export default function DocumentGenerator() {
               <div className="h-10"></div>
               <div className="font-bold leading-snug">Executive Engineer</div>
               <div className="font-bold leading-snug">P.W.D. District Div.- II Udaipur</div>
-              <div className="mt-1">
-                <span className="font-bold">Date:-</span> {data.signatureDate}
-              </div>
             </div>
           </div>
 
           {/* Copy Submitted To */}
           <div className="text-[11px]">
-            <div className="font-bold">No:-</div>
+            <div className="flex gap-8">
+              <span className="font-bold">No:-</span>
+              <span><span className="font-bold">Date:-</span> {data.signatureDate}</span>
+            </div>
             <div className="font-bold mt-2 mb-1">Copy Submitted to:-</div>
             <div className="leading-[1.7]">
               {getCopyItems(data).map((item, i) => (
