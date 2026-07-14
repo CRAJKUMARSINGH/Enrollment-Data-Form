@@ -1,0 +1,699 @@
+import { useRef, useState } from 'react';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Printer, RefreshCw, FileDown } from 'lucide-react';
+
+// ─── Types ──────────────────────────────────────────────────────────────────
+type DocumentData = {
+  // Office (fixed)
+  officeName: string;
+  departmentName: string;
+  regNo: string;
+
+  // Contractor (user fills)
+  contractorName: string;
+  address: string;
+  panNo: string;
+  gstNo: string;
+  email: string;
+  phone: string;
+
+  // Enlistment code — user enters just the serial number (e.g. "4")
+  enlistmentSerial: string;  // raw user input, 1-2 digits
+  fiscalYear: string;        // e.g. "2026-27"
+
+  // Table fields
+  classOfEnlistment: string;
+  statusOfEnlistment: string;
+  statusOfFirm: string;
+  partners: string;
+  powerOfAttorney: string;
+  tenderLimit: string;
+  techPersonnel: string;
+  securityDeposited: string;
+  prevEnlistmentRef: string;
+  taxClearance: string;
+
+  // Footer
+  signatureDate: string;
+};
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+
+/** Formats the raw serial into a padded code, e.g. "4" → "04/2026-27" */
+function formatEnlistmentCode(serial: string, fiscalYear: string): string {
+  if (!serial.trim()) return '';
+  const n = parseInt(serial.trim(), 10);
+  if (isNaN(n)) return serial.trim();
+  const padded = String(n).padStart(2, '0');
+  return `${padded}/${fiscalYear}`;
+}
+
+/** Current fiscal year string (April-start) */
+function currentFiscalYear(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth() + 1; // 1-indexed
+  if (month >= 4) {
+    return `${year}-${String(year + 1).slice(2)}`;
+  } else {
+    return `${year - 1}-${String(year).slice(2)}`;
+  }
+}
+
+const FISCAL_YEAR = currentFiscalYear();
+
+const defaultData: DocumentData = {
+  officeName: 'OFFICE OF THE EXECUTIVE ENGINEER',
+  departmentName: 'P.W.D. DISTT. DN. II UDAIPUR',
+  regNo: 'D-03/10825-26 (T)',
+
+  contractorName: '',
+  address: '',
+  panNo: '',
+  gstNo: '',
+  email: '',
+  phone: '',
+
+  enlistmentSerial: '',
+  fiscalYear: FISCAL_YEAR,
+
+  classOfEnlistment: '"D" Class for Civil Work',
+  statusOfEnlistment: '(TEMPORARY) VALIDITY FOR ONE YEAR',
+  statusOfFirm: 'NA',
+  partners: 'NA',
+  powerOfAttorney: 'NA',
+  tenderLimit: '"D" Class up to 30 Lacs',
+  techPersonnel: 'NA',
+  securityDeposited: 'NA',
+  prevEnlistmentRef: 'NA',
+  taxClearance: 'Shall be produced every year by the end of September month.',
+
+  signatureDate: '',
+};
+
+type TableRowSpec = { no: string; label: string; value: string; bold?: boolean };
+
+function getTableRows(d: DocumentData): TableRowSpec[] {
+  const code = formatEnlistmentCode(d.enlistmentSerial, d.fiscalYear);
+  return [
+    { no: '1', label: 'Name of Contract/Firm', value: d.contractorName, bold: true },
+    { no: '',  label: '(i) Full Address', value: d.address },
+    { no: '',  label: '(ii) E-Mail-ID', value: d.email },
+    { no: '',  label: '(iii) Phone Nos. Land Line Mobile', value: d.phone },
+    { no: '2', label: 'Enlistment Code', value: code, bold: true },
+    { no: '3', label: 'Class of Enlistment', value: d.classOfEnlistment },
+    { no: '4', label: 'Status of Enlistment', value: d.statusOfEnlistment },
+    { no: '5', label: 'Status of Firm', value: d.statusOfFirm },
+    { no: '6', label: 'Name of Partners/Directors/Proprietors', value: d.partners },
+    { no: '',  label: 'Name of person holding the power of Attorney', value: d.powerOfAttorney },
+    { no: '7', label: 'Extent up to Which Qualified to Tender', value: d.tenderLimit },
+    { no: '8', label: 'Name of Technical Personal', value: d.techPersonnel },
+    { no: '9', label: 'Security Deposited', value: d.securityDeposited },
+    { no: '10', label: 'Ref. of previous enlistment', value: d.prevEnlistmentRef },
+    { no: '11', label: 'Sales Tax Clearance Certificate', value: d.taxClearance },
+  ];
+}
+
+function getCopyItems(d: DocumentData): string[] {
+  return [
+    'Add. Chief Engineer PWD Zone Udaipur.',
+    'The Superintending Engineer P.W.D. City Circle Udaipur.',
+    'Executive Engineer PWD City Dn./Distt. Dn-I Udaipur / Dn- Kherwara/Slumber/Vallabhnagar/Kotra Distt.',
+    `M/s. ${d.contractorName || '[Contractor Name]'}, ${d.address || '[Address]'}.`,
+    'Cashier.',
+  ];
+}
+
+// ─── Build standalone export HTML ────────────────────────────────────────────
+function buildStandaloneHtml(d: DocumentData): string {
+  const esc = (v: string) =>
+    (v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
+
+  const rows = getTableRows(d)
+    .map(
+      (r) => `
+      <tr>
+        <td style="border:1px solid #000;padding:5px 6px;text-align:center;font-weight:bold;vertical-align:top;">${esc(r.no)}</td>
+        <td style="border:1px solid #000;padding:5px 6px;font-weight:bold;vertical-align:top;">${esc(r.label)}</td>
+        <td style="border:1px solid #000;padding:5px 6px;${r.bold ? 'font-weight:bold;' : ''}white-space:pre-wrap;vertical-align:top;">${esc(r.value)}</td>
+      </tr>`
+    )
+    .join('');
+
+  const copyHtml = getCopyItems(d)
+    .map((item, i) => `${i + 1}) ${esc(item)}<br/>`)
+    .join('');
+
+  return `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8"/>
+<title>Contractor Enlistment Order</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+  @page { size: A4; margin: 18mm 20mm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.5; color: #000; margin:0; }
+  .wrap { max-width: 170mm; margin: 0 auto; }
+  table { border-collapse: collapse; width: 100%; }
+  .hdr { text-align:center; margin-bottom:18px; }
+  .hdr-title { font-size:16px; font-weight:bold; text-transform:uppercase; letter-spacing:0.5px; }
+  .hdr-sub { font-size:13px; font-weight:bold; margin-top:3px; }
+  .doc-title { font-size:15px; font-weight:bold; text-decoration:underline; }
+  .note-box { border:1px solid #000; background:#e8e8e8; padding:8px 10px; margin:20px 0; font-weight:bold; font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="hdr-title">${esc(d.officeName)}</div>
+    <div class="hdr-sub">${esc(d.departmentName)}</div>
+  </div>
+
+  <table style="border:none;margin-bottom:18px;">
+    <tr>
+      <td style="border:none;vertical-align:top;">
+        <b>Reg. No:</b> ${esc(d.regNo)}
+      </td>
+      <td style="border:none;text-align:right;vertical-align:top;">
+        <div style="display:inline-block;border:1px solid #000;padding:6px 10px;text-align:left;font-size:12px;">
+          <b>PAN No.:</b>&nbsp;${esc(d.panNo)}<br/>
+          <b>GST IN No.:</b>&nbsp;${esc(d.gstNo)}<br/>
+          <b>Mob No.:</b>&nbsp;${esc(d.phone)}
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <div style="text-align:center;margin-bottom:14px;">
+    <span class="doc-title">CONTRACTOR ENLISTMENT ORDER</span>
+  </div>
+
+  <p style="text-align:justify;margin-bottom:14px;font-size:12px;">
+    In accordance to the Govt. Of Rajasthan enlistment rules F.2(3) FD/Exp. III/97 part dated 24.05.99 (4)
+    FD/Exp. III/99 Dated 23.03.2001 the following firm / Company is hereby enlisted as under:-
+  </p>
+
+  <table style="margin-bottom:14px;">
+    <tr>
+      <td style="border:1px solid #000;padding:5px 6px;font-weight:bold;text-align:center;">S.No</td>
+      <td style="border:1px solid #000;padding:5px 6px;font-weight:bold;">Particulars</td>
+      <td style="border:1px solid #000;padding:5px 6px;font-weight:bold;">Details</td>
+    </tr>
+    ${rows}
+  </table>
+
+  <div class="note-box">
+    Note: - The Contractor/Firm shall follow the provisions laid down under "Rules for Enlistment of contractor in PWD"
+    (Appendix XVI rules 334 of PWF &amp; AR) and modified to time.
+  </div>
+
+  <table style="border:none;margin-bottom:30px;">
+    <tr>
+      <td style="border:none;"></td>
+      <td style="border:none;width:220px;text-align:center;">
+        <div style="height:50px;"></div>
+        <div style="font-weight:bold;">Executive Engineer</div>
+        <div style="font-weight:bold;">P.W.D. Distt. Dn. II Udaipur</div>
+        <div style="margin-top:8px;"><b>Date:-</b> ${esc(d.signatureDate)}</div>
+      </td>
+    </tr>
+  </table>
+
+  <div style="font-size:11px;">
+    <div><b>No:-</b></div>
+    <div style="margin-top:6px;"><b>Copy Submitted to:-</b></div>
+    <div style="margin-top:4px;line-height:1.8;">${copyHtml}</div>
+    <div style="text-align:right;margin-top:16px;font-weight:bold;">
+      P.W.D. Distt. Dn. II Udaipur
+    </div>
+  </div>
+</div>
+</body>
+</html>`;
+}
+
+// ─── Field Component ──────────────────────────────────────────────────────────
+function Field({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="space-y-1">
+      <Label className="text-sm font-semibold">
+        {label}
+        {hint && <span className="ml-1 font-normal text-muted-foreground text-xs">({hint})</span>}
+      </Label>
+      {children}
+    </div>
+  );
+}
+
+// ─── Table Row (Preview) ──────────────────────────────────────────────────────
+function TableRow({
+  no,
+  label,
+  value,
+  isBoldValue = false,
+}: {
+  no: string;
+  label: string;
+  value: string;
+  isBoldValue?: boolean;
+}) {
+  return (
+    <>
+      <div className="border-b border-r doc-border-black p-1.5 text-center font-bold break-words min-w-0">{no}</div>
+      <div className="border-b border-r doc-border-black p-1.5 font-bold break-words min-w-0">{label}</div>
+      <div
+        className={`border-b border-r doc-border-black p-1.5 break-words min-w-0 whitespace-pre-wrap ${
+          isBoldValue ? 'font-bold' : ''
+        }`}
+      >
+        {value}
+      </div>
+    </>
+  );
+}
+
+// ─── Main Component ───────────────────────────────────────────────────────────
+export default function DocumentGenerator() {
+  const [data, setData] = useState<DocumentData>(defaultData);
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  function update<K extends keyof DocumentData>(key: K, value: DocumentData[K]) {
+    setData((prev) => ({ ...prev, [key]: value }));
+  }
+
+  const handlePrint = () => window.print();
+
+  const handleReset = () => setData(defaultData);
+
+  const handleDownloadDoc = () => {
+    const html = buildStandaloneHtml(data);
+    const name = (data.contractorName || 'enlistment-order').trim().replace(/[^a-zA-Z0-9 _-]/g, '') || 'enlistment-order';
+    const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${name}.doc`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const enlistmentCode = formatEnlistmentCode(data.enlistmentSerial, data.fiscalYear);
+
+  return (
+    <div className="flex h-screen w-full bg-background overflow-hidden">
+      {/* ── LEFT PANEL: FORM ── */}
+      <div className="w-[420px] flex flex-col border-r bg-card shadow-md hide-on-print z-10 flex-shrink-0">
+        {/* Header */}
+        <div className="px-4 py-3 border-b flex items-center justify-between bg-primary text-primary-foreground">
+          <div>
+            <h1 className="font-bold text-base tracking-wide">PWD Enlistment Order</h1>
+            <p className="text-xs text-primary-foreground/70 mt-0.5">P.W.D. Distt. Dn. II Udaipur</p>
+          </div>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={handleReset}
+            title="Reset"
+            className="h-8 w-8"
+          >
+            <RefreshCw className="h-4 w-4" />
+          </Button>
+        </div>
+
+        <ScrollArea className="flex-1">
+          <div className="p-4 space-y-5 pb-10">
+            {/* Instruction banner */}
+            <div className="rounded border bg-muted/60 px-3 py-2.5 text-xs text-muted-foreground leading-relaxed">
+              <span className="font-semibold text-foreground">केवल नीचे जानकारी भरें —</span>{' '}
+              Fill in the contractor details below. The document preview updates live.
+            </div>
+
+            {/* ── Section: Contractor Details ── */}
+            <section className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground border-b pb-1">
+                Contractor Details
+              </p>
+
+              <Field label="Firm / Contractor Name" hint="नाम">
+                <Input
+                  value={data.contractorName}
+                  onChange={(e) => update('contractorName', e.target.value)}
+                  placeholder="M/S ABC Enterprises / proprietor name"
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="Full Address" hint="पता">
+                <Textarea
+                  value={data.address}
+                  onChange={(e) => update('address', e.target.value)}
+                  placeholder="Village/City, Tehsil, District…"
+                  className="text-sm min-h-16 resize-none"
+                />
+              </Field>
+
+              <Field label="E-Mail ID" hint="ईमेल">
+                <Input
+                  type="email"
+                  value={data.email}
+                  onChange={(e) => update('email', e.target.value)}
+                  placeholder="contractor@example.com"
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="Mobile / Phone No." hint="मोबाइल">
+                <Input
+                  value={data.phone}
+                  onChange={(e) => update('phone', e.target.value)}
+                  placeholder="9876543210"
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="PAN No." hint="पैन नंबर">
+                <Input
+                  value={data.panNo}
+                  onChange={(e) => update('panNo', e.target.value.toUpperCase())}
+                  placeholder="ABCDE1234F"
+                  maxLength={10}
+                  className="text-sm h-9 font-mono tracking-wider"
+                />
+              </Field>
+
+              <Field label="GST IN No." hint="जीएसटी">
+                <Input
+                  value={data.gstNo}
+                  onChange={(e) => update('gstNo', e.target.value.toUpperCase())}
+                  placeholder="08ABCDE1234F1Z5"
+                  maxLength={15}
+                  className="text-sm h-9 font-mono tracking-wider"
+                />
+              </Field>
+            </section>
+
+            {/* ── Section: Enlistment Code ── */}
+            <section className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground border-b pb-1">
+                Enlistment Code
+              </p>
+
+              <div className="rounded border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+                Enter just the serial number — it will be formatted automatically as{' '}
+                <span className="font-semibold text-foreground">04/{data.fiscalYear}</span>
+              </div>
+
+              <div className="flex gap-2 items-end">
+                <div className="w-28 space-y-1">
+                  <Label className="text-sm font-semibold">
+                    Serial No. <span className="text-muted-foreground font-normal text-xs">(क्रमांक)</span>
+                  </Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={99}
+                    value={data.enlistmentSerial}
+                    onChange={(e) => update('enlistmentSerial', e.target.value)}
+                    placeholder="e.g. 4"
+                    className="text-sm h-9 font-mono text-center"
+                  />
+                </div>
+                <div className="flex-1 space-y-1">
+                  <Label className="text-sm font-semibold">Fiscal Year</Label>
+                  <Input
+                    value={data.fiscalYear}
+                    onChange={(e) => update('fiscalYear', e.target.value)}
+                    placeholder="2026-27"
+                    className="text-sm h-9 font-mono"
+                  />
+                </div>
+              </div>
+
+              {enlistmentCode && (
+                <div className="rounded border border-primary/30 bg-primary/5 px-3 py-2 text-sm">
+                  Formatted code:{' '}
+                  <span className="font-bold font-mono tracking-wider text-primary">{enlistmentCode}</span>
+                </div>
+              )}
+            </section>
+
+            {/* ── Section: Enlistment Details ── */}
+            <section className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground border-b pb-1">
+                Enlistment Details
+              </p>
+
+              <Field label="Class of Enlistment">
+                <Input
+                  value={data.classOfEnlistment}
+                  onChange={(e) => update('classOfEnlistment', e.target.value)}
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="Status of Enlistment">
+                <Input
+                  value={data.statusOfEnlistment}
+                  onChange={(e) => update('statusOfEnlistment', e.target.value)}
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="Status of Firm">
+                <Input
+                  value={data.statusOfFirm}
+                  onChange={(e) => update('statusOfFirm', e.target.value)}
+                  placeholder="NA"
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="Name of Partners / Directors / Proprietors">
+                <Textarea
+                  value={data.partners}
+                  onChange={(e) => update('partners', e.target.value)}
+                  placeholder="NA"
+                  className="text-sm min-h-12 resize-none"
+                />
+              </Field>
+
+              <Field label="Name of person holding Power of Attorney">
+                <Input
+                  value={data.powerOfAttorney}
+                  onChange={(e) => update('powerOfAttorney', e.target.value)}
+                  placeholder="NA"
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="Extent up to Which Qualified to Tender">
+                <Input
+                  value={data.tenderLimit}
+                  onChange={(e) => update('tenderLimit', e.target.value)}
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="Name of Technical Personnel">
+                <Input
+                  value={data.techPersonnel}
+                  onChange={(e) => update('techPersonnel', e.target.value)}
+                  placeholder="NA"
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="Security Deposited">
+                <Input
+                  value={data.securityDeposited}
+                  onChange={(e) => update('securityDeposited', e.target.value)}
+                  placeholder="e.g. 75000/- FDR No …"
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="Ref. of Previous Enlistment">
+                <Input
+                  value={data.prevEnlistmentRef}
+                  onChange={(e) => update('prevEnlistmentRef', e.target.value)}
+                  placeholder="NA"
+                  className="text-sm h-9"
+                />
+              </Field>
+
+              <Field label="Sales Tax Clearance Certificate">
+                <Textarea
+                  value={data.taxClearance}
+                  onChange={(e) => update('taxClearance', e.target.value)}
+                  className="text-sm min-h-12 resize-none"
+                />
+              </Field>
+            </section>
+
+            {/* ── Section: Signature ── */}
+            <section className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground border-b pb-1">
+                Signature &amp; Date
+              </p>
+              <Field label="Date" hint="तारीख">
+                <Input
+                  value={data.signatureDate}
+                  onChange={(e) => update('signatureDate', e.target.value)}
+                  placeholder="e.g. 11/06/2026"
+                  className="text-sm h-9"
+                />
+              </Field>
+            </section>
+
+            {/* ── Actions ── */}
+            <div className="space-y-2 pt-2">
+              <Button type="button" onClick={handlePrint} className="w-full h-10 text-sm font-semibold">
+                <Printer className="mr-2 h-4 w-4" />
+                Print / Save as PDF
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleDownloadDoc}
+                className="w-full h-10 text-sm"
+              >
+                <FileDown className="mr-2 h-4 w-4" />
+                Download Word (.doc)
+              </Button>
+            </div>
+          </div>
+        </ScrollArea>
+      </div>
+
+      {/* ── RIGHT PANEL: A4 PREVIEW ── */}
+      <div className="flex-1 overflow-auto bg-slate-100 p-8">
+        {/* Toolbar (hidden on print) */}
+        <div className="max-w-[210mm] mx-auto mb-4 flex flex-wrap items-center justify-between gap-2 hide-on-print">
+          <p className="text-xs text-muted-foreground">
+            Disable "Headers and footers" in the print dialog for best output.
+          </p>
+          <div className="flex gap-2">
+            <Button size="sm" onClick={handlePrint}>
+              <Printer className="mr-1.5 h-3.5 w-3.5" /> Print / PDF
+            </Button>
+            <Button size="sm" variant="outline" onClick={handleDownloadDoc}>
+              <FileDown className="mr-1.5 h-3.5 w-3.5" /> Word (.doc)
+            </Button>
+          </div>
+        </div>
+
+        {/* ── THE A4 PAGE ── */}
+        <div ref={pageRef} className="a4-page doc-font text-[12px] leading-snug">
+
+          {/* Office Header */}
+          <div className="text-center mb-5">
+            <h1 className="text-[17px] font-bold uppercase tracking-wide">{data.officeName}</h1>
+            <h2 className="text-[13px] font-bold mt-0.5">{data.departmentName}</h2>
+          </div>
+
+          {/* Top Info: Reg No + PAN/GST/Mob box */}
+          <div className="flex justify-between items-start mb-5">
+            <div>
+              <div className="flex gap-2">
+                <span className="font-bold">Reg. No:</span>
+                <span>{data.regNo}</span>
+              </div>
+            </div>
+            <div className="border border-black px-3 py-1.5 text-left inline-block">
+              <div className="flex gap-2">
+                <span className="font-bold">PAN No.:</span>
+                <span className="font-mono tracking-wider">{data.panNo || '…………………………'}</span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-bold">GST IN No.:</span>
+                <span className="font-mono tracking-wider">{data.gstNo || '…………………………'}</span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-bold">Mob No.:</span>
+                <span>{data.phone || '…………………………'}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Document Title */}
+          <div className="text-center mb-4">
+            <h3 className="text-[14px] font-bold underline underline-offset-4 tracking-wide">
+              CONTRACTOR ENLISTMENT ORDER
+            </h3>
+          </div>
+
+          {/* Intro */}
+          <div className="mb-4 text-justify text-[11.5px]">
+            <p>
+              In accordance to the Govt. Of Rajasthan enlistment rules F.2(3) FD/Exp. III/97 part dated 24.05.99 (4)
+              FD/Exp. III/99 Dated 23.03.2001 the following firm / Company is hereby enlisted as under:-
+            </p>
+          </div>
+
+          {/* Data Table */}
+          <div className="mb-4 w-full border doc-border-black border-b-0 border-r-0">
+            <div className="grid grid-cols-[36px_240px_1fr]">
+              {/* Header */}
+              <div className="border-b border-r doc-border-black p-1.5 font-bold text-center text-[11px]">S.No</div>
+              <div className="border-b border-r doc-border-black p-1.5 font-bold text-[11px]">Particulars</div>
+              <div className="border-b border-r doc-border-black p-1.5 font-bold text-[11px]">Details</div>
+              {/* Rows */}
+              {getTableRows(data).map((r, i) => (
+                <TableRow key={i} no={r.no} label={r.label} value={r.value} isBoldValue={r.bold} />
+              ))}
+            </div>
+          </div>
+
+          {/* Note box */}
+          <div className="p-2.5 border doc-border-black doc-bg-gray mb-8 text-[11px]">
+            <p className="font-bold">
+              Note: - The Contractor/Firm shall follow the provisions laid down under "Rules for Enlistment of
+              contractor in PWD" (Appendix XVI rules 334 of PWF &amp; AR) and modified to time.
+            </p>
+          </div>
+
+          {/* Signature Block */}
+          <div className="flex justify-end mb-8 mt-10">
+            <div className="text-center w-[220px]">
+              <div className="h-12"></div>
+              <div className="font-bold leading-snug">Executive Engineer</div>
+              <div className="font-bold leading-snug">P.W.D. Distt. Dn. II Udaipur</div>
+              <div className="mt-2">
+                <span className="font-bold">Date:-</span> {data.signatureDate}
+              </div>
+            </div>
+          </div>
+
+          {/* Copy Submitted To */}
+          <div className="mt-10 text-[11px]">
+            <div className="font-bold">No:-</div>
+            <div className="font-bold mt-3 mb-1.5">Copy Submitted to:-</div>
+            <div className="space-y-0.5 leading-relaxed">
+              {getCopyItems(data).map((item, i) => (
+                <div key={i}>{i + 1}) {item}</div>
+              ))}
+            </div>
+            <div className="text-right font-bold mt-6">P.W.D. Distt. Dn. II Udaipur</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+}

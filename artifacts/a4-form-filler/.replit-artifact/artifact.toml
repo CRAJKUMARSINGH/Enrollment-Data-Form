@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "A4 Document Filler"
+version = "1.0.0"
+id = "artifacts/a4-form-filler"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22501
+
+[services.development]
+run = "pnpm --filter @workspace/a4-form-filler run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/a4-form-filler", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/a4-form-filler/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22501"
+BASE_PATH = "/"
