@@ -68,7 +68,7 @@ const FISCAL_YEAR = currentFiscalYear();
 
 const defaultData: DocumentData = {
   officeName: 'OFFICE OF THE EXECUTIVE ENGINEER',
-  departmentName: 'P.W.D. DISTT. DN. II UDAIPUR',
+  departmentName: 'P.W.D. DISTRICT DIV.- II UDAIPUR',
   regNo: 'D-03/10825-26 (T)',
 
   contractorName: '',
@@ -222,7 +222,7 @@ function buildStandaloneHtml(d: DocumentData): string {
       <td style="border:none;width:220px;text-align:center;">
         <div style="height:36px;"></div>
         <div style="font-weight:bold;">Executive Engineer</div>
-        <div style="font-weight:bold;">P.W.D. Distt. Dn. II Udaipur</div>
+        <div style="font-weight:bold;">P.W.D. District Div.- II Udaipur</div>
         <div style="margin-top:5px;"><b>Date:-</b> ${esc(d.signatureDate)}</div>
       </td>
     </tr>
@@ -233,7 +233,7 @@ function buildStandaloneHtml(d: DocumentData): string {
     <div style="margin-top:4px;"><b>Copy Submitted to:-</b></div>
     <div style="margin-top:3px;line-height:1.7;">${copyHtml}</div>
     <div style="text-align:right;margin-top:10px;font-weight:bold;">
-      P.W.D. Distt. Dn. II Udaipur
+      P.W.D. District Div.- II Udaipur
     </div>
   </div>
 </div>
@@ -326,7 +326,7 @@ export default function DocumentGenerator() {
         <div className="px-4 py-3 border-b flex items-center justify-between bg-primary text-primary-foreground">
           <div>
             <h1 className="font-bold text-base tracking-wide">PWD Enlistment Order</h1>
-            <p className="text-xs text-primary-foreground/70 mt-0.5">P.W.D. Distt. Dn. II Udaipur</p>
+            <p className="text-xs text-primary-foreground/70 mt-0.5">P.W.D. District Div.- II Udaipur</p>
           </div>
           <Button
             variant="secondary"
@@ -683,7 +683,7 @@ export default function DocumentGenerator() {
             <div className="text-center w-[220px]">
               <div className="h-10"></div>
               <div className="font-bold leading-snug">Executive Engineer</div>
-              <div className="font-bold leading-snug">P.W.D. Distt. Dn. II Udaipur</div>
+              <div className="font-bold leading-snug">P.W.D. District Div.- II Udaipur</div>
               <div className="mt-1">
                 <span className="font-bold">Date:-</span> {data.signatureDate}
               </div>
@@ -703,7 +703,7 @@ export default function DocumentGenerator() {
                 </div>
               ))}
             </div>
-            <div className="text-right font-bold mt-3">P.W.D. Distt. Dn. II Udaipur</div>
+            <div className="text-right font-bold mt-3">P.W.D. District Div.- II Udaipur</div>
           </div>
 
         </div>
