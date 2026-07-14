@@ -323,217 +323,236 @@ export default function DocumentGenerator() {
       {/* ── LEFT PANEL: FORM ── */}
       <div className="w-[420px] flex flex-col border-r bg-card shadow-md hide-on-print z-10 flex-shrink-0">
         {/* Header */}
-        <div className="px-4 py-3 border-b flex items-center justify-between bg-primary text-primary-foreground">
-          <div>
-            <h1 className="font-bold text-base tracking-wide">PWD Enlistment Order</h1>
-            <p className="text-xs text-primary-foreground/70 mt-0.5">P.W.D. District Div.- II Udaipur</p>
+        <div className="px-4 py-3 border-b bg-primary text-primary-foreground">
+          <div className="flex items-start justify-between">
+            <div>
+              <h1 className="font-bold text-base leading-tight">ठेकेदार सूचीबद्धता आदेश</h1>
+              <p className="text-xs text-primary-foreground/75 mt-0.5">Contractor Enlistment Order — P.W.D. District Div.-II Udaipur</p>
+            </div>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleReset}
+              title="सब साफ करें / Reset"
+              className="h-8 px-2 text-xs mt-0.5 shrink-0"
+            >
+              <RefreshCw className="h-3.5 w-3.5 mr-1" /> Reset
+            </Button>
           </div>
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={handleReset}
-            title="Reset"
-            className="h-8 w-8"
-          >
-            <RefreshCw className="h-4 w-4" />
-          </Button>
+          <p className="mt-2 text-[11px] text-primary-foreground/80 bg-primary-foreground/10 rounded px-2 py-1 leading-relaxed">
+            📋 नीचे जानकारी भरें — दाईं तरफ कागज़ अपने आप तैयार होगा।<br/>
+            <span className="text-primary-foreground/60">Fill the boxes below. The document on the right updates automatically.</span>
+          </p>
         </div>
 
         <ScrollArea className="flex-1">
-          <div className="p-4 space-y-5 pb-10">
-            {/* Instruction banner */}
-            <div className="rounded border bg-muted/60 px-3 py-2.5 text-xs text-muted-foreground leading-relaxed">
-              <span className="font-semibold text-foreground">केवल नीचे जानकारी भरें —</span>{' '}
-              Fill in the contractor details below. The document preview updates live.
-            </div>
+          <div className="p-4 space-y-6 pb-10">
 
-            {/* ── Section: Contractor Details ── */}
+            {/* ── STEP 1: Contractor ── */}
             <section className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground border-b pb-1">
-                Contractor Details
-              </p>
+              <div className="flex items-center gap-2 border-b pb-1.5">
+                <span className="bg-primary text-primary-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <p className="text-sm font-bold leading-none">ठेकेदार की जानकारी</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">Contractor Details</p>
+                </div>
+              </div>
 
-              <Field label="Firm / Contractor Name" hint="नाम">
+              <Field label="फर्म / ठेकेदार का नाम" hint="Firm / Contractor Name">
                 <Input
                   value={data.contractorName}
                   onChange={(e) => update('contractorName', e.target.value)}
-                  placeholder="M/S ABC Enterprises / proprietor name"
-                  className="text-sm h-9"
+                  placeholder="जैसे: M/S हेतल एंटरप्राइजेज"
+                  className="h-10"
                 />
               </Field>
 
-              <Field label="Full Address" hint="पता">
+              <Field label="पूरा पता" hint="Full Address">
                 <Textarea
                   value={data.address}
                   onChange={(e) => update('address', e.target.value)}
-                  placeholder="Village/City, Tehsil, District…"
-                  className="text-sm min-h-16 resize-none"
+                  placeholder="गाँव/शहर, तहसील, जिला, राज."
+                  className="min-h-[72px] resize-none"
                 />
               </Field>
 
-              <Field label="E-Mail ID" hint="ईमेल">
+              <Field label="ई-मेल आईडी" hint="E-Mail ID">
                 <Input
                   type="email"
                   value={data.email}
                   onChange={(e) => update('email', e.target.value)}
-                  placeholder="contractor@example.com"
-                  className="text-sm h-9"
+                  placeholder="example@gmail.com"
+                  className="h-10"
                 />
               </Field>
 
-              <Field label="Mobile / Phone No." hint="मोबाइल">
+              <Field label="मोबाइल / फोन नंबर" hint="Mobile / Phone No.">
                 <Input
                   value={data.phone}
                   onChange={(e) => update('phone', e.target.value)}
-                  placeholder="9876543210"
-                  className="text-sm h-9"
+                  placeholder="जैसे: 9876543210"
+                  className="h-10 font-mono tracking-wide"
                 />
               </Field>
 
-              <Field label="PAN No." hint="पैन नंबर">
+              <Field label="पैन नंबर" hint="PAN No.">
                 <Input
                   value={data.panNo}
                   onChange={(e) => update('panNo', e.target.value.toUpperCase())}
-                  placeholder="ABCDE1234F"
+                  placeholder="जैसे: ABCDE1234F"
                   maxLength={10}
-                  className="text-sm h-9 font-mono tracking-wider"
+                  className="h-10 font-mono tracking-widest uppercase"
                 />
               </Field>
 
-              <Field label="GST IN No." hint="जीएसटी">
+              <Field label="GST नंबर" hint="GST IN No.">
                 <Input
                   value={data.gstNo}
                   onChange={(e) => update('gstNo', e.target.value.toUpperCase())}
-                  placeholder="08ABCDE1234F1Z5"
+                  placeholder="जैसे: 08ABCDE1234F1Z5"
                   maxLength={15}
-                  className="text-sm h-9 font-mono tracking-wider"
+                  className="h-10 font-mono tracking-widest uppercase"
                 />
               </Field>
             </section>
 
-            {/* ── Section: Enlistment Code ── */}
+            {/* ── STEP 2: Enlistment Code ── */}
             <section className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground border-b pb-1">
-                Enlistment Code
-              </p>
-
-              <div className="rounded border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
-                Enter just the serial number — it will be formatted automatically as{' '}
-                <span className="font-semibold text-foreground">04/{data.fiscalYear}</span>
+              <div className="flex items-center gap-2 border-b pb-1.5">
+                <span className="bg-primary text-primary-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <p className="text-sm font-bold leading-none">सूचीबद्धता क्रमांक</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">Enlistment Code</p>
+                </div>
               </div>
 
-              <div className="flex gap-2 items-end">
-                <div className="w-28 space-y-1">
-                  <Label className="text-sm font-semibold">
-                    Serial No. <span className="text-muted-foreground font-normal text-xs">(क्रमांक)</span>
-                  </Label>
+              <p className="text-xs text-muted-foreground bg-muted/50 rounded px-3 py-2 leading-relaxed">
+                ✏️ सिर्फ क्रमांक लिखें — कोड अपने आप बनेगा।<br/>
+                <span className="text-muted-foreground/70">Enter only the serial number; code is auto-formatted.</span>
+              </p>
+
+              <div className="flex gap-3 items-end">
+                <div className="flex-1 space-y-1.5">
+                  <Label className="text-sm font-semibold">क्रमांक <span className="text-muted-foreground font-normal text-xs">(Serial No.)</span></Label>
                   <Input
                     type="number"
                     min={1}
                     max={99}
                     value={data.enlistmentSerial}
                     onChange={(e) => update('enlistmentSerial', e.target.value)}
-                    placeholder="e.g. 4"
-                    className="text-sm h-9 font-mono text-center"
+                    placeholder="जैसे: 4"
+                    className="h-12 text-xl font-bold font-mono text-center"
                   />
                 </div>
-                <div className="flex-1 space-y-1">
-                  <Label className="text-sm font-semibold">Fiscal Year</Label>
+                <div className="flex-1 space-y-1.5">
+                  <Label className="text-sm font-semibold">वित्त वर्ष <span className="text-muted-foreground font-normal text-xs">(Fiscal Year)</span></Label>
                   <Input
                     value={data.fiscalYear}
                     onChange={(e) => update('fiscalYear', e.target.value)}
                     placeholder="2026-27"
-                    className="text-sm h-9 font-mono"
+                    className="h-12 text-lg font-mono text-center"
                   />
                 </div>
               </div>
 
-              {enlistmentCode && (
-                <div className="rounded border border-primary/30 bg-primary/5 px-3 py-2 text-sm">
-                  Formatted code:{' '}
-                  <span className="font-bold font-mono tracking-wider text-primary">{enlistmentCode}</span>
+              {enlistmentCode ? (
+                <div className="rounded-md border-2 border-primary/40 bg-primary/5 px-4 py-2.5 flex items-center justify-between">
+                  <span className="text-xs text-muted-foreground">कोड तैयार है ✅</span>
+                  <span className="font-bold font-mono text-lg tracking-wider text-primary">{enlistmentCode}</span>
+                </div>
+              ) : (
+                <div className="rounded-md border border-dashed px-4 py-2.5 text-center text-xs text-muted-foreground">
+                  क्रमांक डालने पर कोड यहाँ दिखेगा
                 </div>
               )}
             </section>
 
-            {/* ── Section: Enlistment Details ── */}
+            {/* ── STEP 3: Other Details ── */}
             <section className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground border-b pb-1">
-                Enlistment Details
-              </p>
+              <div className="flex items-center gap-2 border-b pb-1.5">
+                <span className="bg-primary text-primary-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <p className="text-sm font-bold leading-none">अन्य विवरण</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">Other Details (change only if needed)</p>
+                </div>
+              </div>
 
-              <Field label="Status of Enlistment">
+              <Field label="सूचीबद्धता की स्थिति" hint="Status of Enlistment">
                 <Input
                   value={data.statusOfEnlistment}
                   onChange={(e) => update('statusOfEnlistment', e.target.value)}
-                  className="text-sm h-9"
+                  className="h-10"
                 />
               </Field>
 
-              <Field label="Extent up to Which Qualified to Tender">
+              <Field label="टेंडर सीमा" hint="Tender Limit">
                 <Input
                   value={data.tenderLimit}
                   onChange={(e) => update('tenderLimit', e.target.value)}
-                  className="text-sm h-9"
+                  className="h-10"
                 />
               </Field>
 
-              <Field label="Name of Technical Personnel">
+              <Field label="तकनीकी कर्मचारी" hint="Technical Personnel">
                 <Input
                   value={data.techPersonnel}
                   onChange={(e) => update('techPersonnel', e.target.value)}
                   placeholder="NA"
-                  className="text-sm h-9"
+                  className="h-10"
                 />
               </Field>
 
-              <Field label="Security Deposited">
+              <Field label="जमानत राशि" hint="Security Deposited">
                 <Input
                   value={data.securityDeposited}
                   onChange={(e) => update('securityDeposited', e.target.value)}
-                  placeholder="e.g. 75000/- FDR No …"
-                  className="text-sm h-9"
+                  placeholder="जैसे: 75000/- FDR No. ..."
+                  className="h-10"
                 />
               </Field>
 
-              <Field label="Ref. of Previous Enlistment">
+              <Field label="पूर्व सूचीबद्धता संदर्भ" hint="Ref. of Previous Enlistment">
                 <Input
                   value={data.prevEnlistmentRef}
                   onChange={(e) => update('prevEnlistmentRef', e.target.value)}
                   placeholder="NA"
-                  className="text-sm h-9"
+                  className="h-10"
                 />
               </Field>
 
-              <Field label="Sales Tax Clearance Certificate">
+              <Field label="बिक्री कर प्रमाण-पत्र" hint="Sales Tax Clearance">
                 <Textarea
                   value={data.taxClearance}
                   onChange={(e) => update('taxClearance', e.target.value)}
-                  className="text-sm min-h-12 resize-none"
+                  className="resize-none text-sm"
                 />
               </Field>
             </section>
 
-            {/* ── Section: Signature ── */}
+            {/* ── STEP 4: Date ── */}
             <section className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground border-b pb-1">
-                Signature &amp; Date
-              </p>
-              <Field label="Date" hint="तारीख">
+              <div className="flex items-center gap-2 border-b pb-1.5">
+                <span className="bg-primary text-primary-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <p className="text-sm font-bold leading-none">आदेश की तारीख</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">Order Date</p>
+                </div>
+              </div>
+              <Field label="तारीख" hint="Date">
                 <Input
                   value={data.signatureDate}
                   onChange={(e) => update('signatureDate', e.target.value)}
-                  placeholder="e.g. 11/06/2026"
-                  className="text-sm h-9"
+                  placeholder="जैसे: 11/07/2026"
+                  className="h-10 font-mono"
                 />
               </Field>
             </section>
 
             {/* ── Actions ── */}
-            <div className="space-y-2 pt-2">
-              <Button type="button" onClick={handlePrint} className="w-full h-10 text-sm font-semibold">
-                <Printer className="mr-2 h-4 w-4" />
-                Print / Save as PDF
+            <div className="space-y-2 pt-1">
+              <Button type="button" onClick={handlePrint} className="w-full h-12 text-base font-bold">
+                <Printer className="mr-2 h-5 w-5" />
+                🖨️ Print / PDF बनाएं
               </Button>
               <Button
                 type="button"
@@ -542,9 +561,10 @@ export default function DocumentGenerator() {
                 className="w-full h-10 text-sm"
               >
                 <FileDown className="mr-2 h-4 w-4" />
-                Download Word (.doc)
+                Word (.doc) डाउनलोड करें
               </Button>
             </div>
+
           </div>
         </ScrollArea>
       </div>
