@@ -573,7 +573,7 @@ export default function DocumentGenerator() {
           </div>
 
           {/* Note box */}
-          <div className="p-2.5 border doc-border-black doc-bg-gray mb-3 text-[11px]">
+          <div className="p-2.5 border doc-border-black mb-3 text-[11px]">
             <p className="font-bold">
               Note: - The Contractor/Firm shall follow the provisions laid down under "Rules for Enlistment of
               contractor in PWD" (Appendix XVI rules 334 of PWF &amp; AR) and modified to time.
