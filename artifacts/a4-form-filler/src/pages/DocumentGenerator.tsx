@@ -86,7 +86,7 @@ const defaultData: DocumentData = {
   statusOfFirm: 'NA',
   partners: 'NA',
   powerOfAttorney: 'NA',
-  tenderLimit: '"D" Class up to 30 Lacs',
+  tenderLimit: 'Up to Rs. 30 Lacs.',
   techPersonnel: 'NA',
   securityDeposited: 'NA',
   prevEnlistmentRef: 'NA',
