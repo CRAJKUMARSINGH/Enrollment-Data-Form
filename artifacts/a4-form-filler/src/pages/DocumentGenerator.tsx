@@ -175,17 +175,20 @@ function buildStandaloneHtml(d: DocumentData): string {
     <div class="hdr-sub">${esc(d.departmentName)}</div>
   </div>
 
-  <table style="border:none;margin-bottom:18px;">
+  <table style="border:none;margin-bottom:18px;width:100%;">
     <tr>
       <td style="border:none;vertical-align:top;">
-        <b>Reg. No:</b> ${esc(d.regNo)}
+        <div style="margin-bottom:4px;"><b>Reg. No:</b> ${esc(d.regNo)}</div>
+        <div style="display:inline-block;border:1px solid #000;padding:5px 8px;text-align:left;font-size:12px;">
+          <table style="border:none;border-collapse:collapse;">
+            <tr><td style="border:none;padding:1px 8px 1px 0;font-weight:bold;">PAN No.:</td><td style="border:none;padding:1px 0;font-family:monospace;letter-spacing:0.04em;">${esc(d.panNo) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
+            <tr><td style="border:none;padding:1px 8px 1px 0;font-weight:bold;">GST IN No.:</td><td style="border:none;padding:1px 0;font-family:monospace;letter-spacing:0.04em;">${esc(d.gstNo) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
+            <tr><td style="border:none;padding:1px 8px 1px 0;font-weight:bold;">Mob No.:</td><td style="border:none;padding:1px 0;">${esc(d.phone) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
+          </table>
+        </div>
       </td>
       <td style="border:none;text-align:right;vertical-align:top;">
-        <div style="display:inline-block;border:1px solid #000;padding:6px 10px;text-align:left;font-size:12px;">
-          <b>PAN No.:</b>&nbsp;${esc(d.panNo)}<br/>
-          <b>GST IN No.:</b>&nbsp;${esc(d.gstNo)}<br/>
-          <b>Mob No.:</b>&nbsp;${esc(d.phone)}
-        </div>
+        <div style="display:inline-block;border:1px dashed #999;width:80px;height:80px;text-align:center;vertical-align:middle;font-size:10px;color:#aaa;line-height:80px;">Seal / Emblem</div>
       </td>
     </tr>
   </table>
@@ -213,23 +216,23 @@ function buildStandaloneHtml(d: DocumentData): string {
     (Appendix XVI rules 334 of PWF &amp; AR) and modified to time.
   </div>
 
-  <table style="border:none;margin-bottom:30px;">
+  <table style="border:none;margin-bottom:10px;">
     <tr>
       <td style="border:none;"></td>
       <td style="border:none;width:220px;text-align:center;">
-        <div style="height:50px;"></div>
+        <div style="height:36px;"></div>
         <div style="font-weight:bold;">Executive Engineer</div>
         <div style="font-weight:bold;">P.W.D. Distt. Dn. II Udaipur</div>
-        <div style="margin-top:8px;"><b>Date:-</b> ${esc(d.signatureDate)}</div>
+        <div style="margin-top:5px;"><b>Date:-</b> ${esc(d.signatureDate)}</div>
       </td>
     </tr>
   </table>
 
   <div style="font-size:11px;">
     <div><b>No:-</b></div>
-    <div style="margin-top:6px;"><b>Copy Submitted to:-</b></div>
-    <div style="margin-top:4px;line-height:1.8;">${copyHtml}</div>
-    <div style="text-align:right;margin-top:16px;font-weight:bold;">
+    <div style="margin-top:4px;"><b>Copy Submitted to:-</b></div>
+    <div style="margin-top:3px;line-height:1.7;">${copyHtml}</div>
+    <div style="text-align:right;margin-top:10px;font-weight:bold;">
       P.W.D. Distt. Dn. II Udaipur
     </div>
   </div>
@@ -607,27 +610,34 @@ export default function DocumentGenerator() {
             <h2 className="text-[13px] font-bold mt-0.5">{data.departmentName}</h2>
           </div>
 
-          {/* Top Info: Reg No + PAN/GST/Mob box */}
+          {/* Top Info: PAN/GST/Mob box LEFT, seal image RIGHT */}
           <div className="flex justify-between items-start mb-5">
-            <div>
+            {/* Left: Reg No + PAN/GST/Mobile box */}
+            <div className="space-y-1">
               <div className="flex gap-2">
                 <span className="font-bold">Reg. No:</span>
                 <span>{data.regNo}</span>
               </div>
+              <div className="border border-black px-3 py-1.5 text-left inline-block">
+                <div className="flex gap-2">
+                  <span className="font-bold w-24 shrink-0">PAN No.:</span>
+                  <span className="font-mono tracking-wider">{data.panNo || '…………………………'}</span>
+                </div>
+                <div className="flex gap-2">
+                  <span className="font-bold w-24 shrink-0">GST IN No.:</span>
+                  <span className="font-mono tracking-wider">{data.gstNo || '…………………………'}</span>
+                </div>
+                <div className="flex gap-2">
+                  <span className="font-bold w-24 shrink-0">Mob No.:</span>
+                  <span>{data.phone || '…………………………'}</span>
+                </div>
+              </div>
             </div>
-            <div className="border border-black px-3 py-1.5 text-left inline-block">
-              <div className="flex gap-2">
-                <span className="font-bold">PAN No.:</span>
-                <span className="font-mono tracking-wider">{data.panNo || '…………………………'}</span>
-              </div>
-              <div className="flex gap-2">
-                <span className="font-bold">GST IN No.:</span>
-                <span className="font-mono tracking-wider">{data.gstNo || '…………………………'}</span>
-              </div>
-              <div className="flex gap-2">
-                <span className="font-bold">Mob No.:</span>
-                <span>{data.phone || '…………………………'}</span>
-              </div>
+            {/* Right: Seal / Emblem placeholder */}
+            <div className="border border-dashed border-black w-[90px] h-[90px] flex flex-col items-center justify-center text-[9px] text-center text-gray-400 leading-tight">
+              <span className="text-[18px] mb-0.5">🪬</span>
+              <span>Dept. Seal /</span>
+              <span>Emblem</span>
             </div>
           </div>
 
@@ -661,7 +671,7 @@ export default function DocumentGenerator() {
           </div>
 
           {/* Note box */}
-          <div className="p-2.5 border doc-border-black doc-bg-gray mb-8 text-[11px]">
+          <div className="p-2.5 border doc-border-black doc-bg-gray mb-3 text-[11px]">
             <p className="font-bold">
               Note: - The Contractor/Firm shall follow the provisions laid down under "Rules for Enlistment of
               contractor in PWD" (Appendix XVI rules 334 of PWF &amp; AR) and modified to time.
@@ -669,27 +679,31 @@ export default function DocumentGenerator() {
           </div>
 
           {/* Signature Block */}
-          <div className="flex justify-end mb-8 mt-10">
+          <div className="flex justify-end mb-3">
             <div className="text-center w-[220px]">
-              <div className="h-12"></div>
+              <div className="h-10"></div>
               <div className="font-bold leading-snug">Executive Engineer</div>
               <div className="font-bold leading-snug">P.W.D. Distt. Dn. II Udaipur</div>
-              <div className="mt-2">
+              <div className="mt-1">
                 <span className="font-bold">Date:-</span> {data.signatureDate}
               </div>
             </div>
           </div>
 
           {/* Copy Submitted To */}
-          <div className="mt-10 text-[11px]">
+          <div className="text-[11px]">
             <div className="font-bold">No:-</div>
-            <div className="font-bold mt-3 mb-1.5">Copy Submitted to:-</div>
-            <div className="space-y-0.5 leading-relaxed">
+            <div className="font-bold mt-2 mb-1">Copy Submitted to:-</div>
+            <div className="leading-[1.7]">
               {getCopyItems(data).map((item, i) => (
-                <div key={i}>{i + 1}) {item}</div>
+                <div key={i}>
+                  {i + 1}){' '}
+                  {/* Copy 4 is the applicant's copy — highlight it slightly */}
+                  {i === 3 ? <span className="font-semibold">{item}</span> : item}
+                </div>
               ))}
             </div>
-            <div className="text-right font-bold mt-6">P.W.D. Distt. Dn. II Udaipur</div>
+            <div className="text-right font-bold mt-3">P.W.D. Distt. Dn. II Udaipur</div>
           </div>
 
         </div>
