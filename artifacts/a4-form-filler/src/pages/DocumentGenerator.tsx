@@ -71,15 +71,15 @@ const defaultData: DocumentData = {
   departmentName: 'P.W.D. DISTRICT DIV.- II UDAIPUR',
   regNo: 'D-03/10825-26 (T)',
 
-  contractorName: '',
-  address: '',
-  panNo: '',
-  gstNo: '',
-  email: '',
-  phone: '',
+  contractorName: 'HETAL ENTERPRISES , M/S SANDA BAI S/O KISHAN SINGH',
+  address: 'PATELO KI BHAGEL, SHOBHAWAS, NANDESHMA, TEHSIL SAYRA, UDAIPUR (RAJ.)',
+  panNo: 'HXCPB4796N',
+  gstNo: '08HXCPB4796NIZS',
+  email: 'PTCGOGUNDA@GMAIL.COM',
+  phone: '9079301304',
 
-  enlistmentSerial: '',
-  fiscalYear: FISCAL_YEAR,
+  enlistmentSerial: '95',
+  fiscalYear: '2025-26',
 
   classOfEnlistment: '"D" Class for Civil Work',
   statusOfEnlistment: 'TEMPORARY - VALIDITY FOR ONE YEAR',
@@ -88,7 +88,7 @@ const defaultData: DocumentData = {
   powerOfAttorney: 'NA',
   tenderLimit: 'Up to Rs. 30 Lacs.',
   techPersonnel: 'NA',
-  securityDeposited: 'NA',
+  securityDeposited: '75000/- FDR No. 50301367833065 Date 11/06/2026 HDFC BANK LTD GOGUNDA',
   prevEnlistmentRef: 'NA',
   taxClearance: 'Shall be produced every year by the end of September.',
 
