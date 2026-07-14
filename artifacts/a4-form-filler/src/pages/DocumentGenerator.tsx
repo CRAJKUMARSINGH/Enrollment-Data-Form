@@ -601,9 +601,11 @@ export default function DocumentGenerator() {
                 <div key={i}>{i + 1}) {item}</div>
               ))}
             </div>
-            <div className="text-right mt-3">
-              <div>Executive Engineer</div>
-              <div>P.W.D. District Div.- II Udaipur</div>
+            <div className="flex justify-end mt-3">
+              <div className="text-center w-[220px]">
+                <div>Executive Engineer</div>
+                <div>P.W.D. District Div.- II Udaipur</div>
+              </div>
             </div>
           </div>
 
