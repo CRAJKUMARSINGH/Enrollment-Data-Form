@@ -178,9 +178,9 @@ function buildStandaloneHtml(d: DocumentData): string {
   <table style="border:none;margin-bottom:18px;width:100%;">
     <tr>
       <td style="border:none;vertical-align:top;">
-        <div style="margin-bottom:4px;"><b>Reg. No:</b> ${esc(d.regNo)}</div>
         <div style="display:inline-block;border:1px solid #000;padding:5px 8px;text-align:left;font-size:12px;">
           <table style="border:none;border-collapse:collapse;">
+            <tr><td style="border:none;padding:1px 8px 1px 0;font-weight:bold;">Reg. No.:</td><td style="border:none;padding:1px 0;font-family:monospace;letter-spacing:0.04em;">${esc(formatEnlistmentCode(d.enlistmentSerial, d.fiscalYear)) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
             <tr><td style="border:none;padding:1px 8px 1px 0;font-weight:bold;">PAN No.:</td><td style="border:none;padding:1px 0;font-family:monospace;letter-spacing:0.04em;">${esc(d.panNo) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
             <tr><td style="border:none;padding:1px 8px 1px 0;font-weight:bold;">GST IN No.:</td><td style="border:none;padding:1px 0;font-family:monospace;letter-spacing:0.04em;">${esc(d.gstNo) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
             <tr><td style="border:none;padding:1px 8px 1px 0;font-weight:bold;">Mob No.:</td><td style="border:none;padding:1px 0;">${esc(d.phone) || '&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;'}</td></tr>
@@ -516,25 +516,23 @@ export default function DocumentGenerator() {
 
           {/* Top Info: PAN/GST/Mob box LEFT, seal image RIGHT */}
           <div className="flex justify-between items-start mb-5">
-            {/* Left: Reg No + PAN/GST/Mobile box */}
-            <div className="space-y-1">
+            {/* Left: Reg No + PAN/GST/Mobile — all in one box */}
+            <div className="border border-black px-3 py-1.5 text-left inline-block">
               <div className="flex gap-2">
-                <span className="font-bold">Reg. No:</span>
-                <span>{data.regNo}</span>
+                <span className="font-bold w-24 shrink-0">Reg. No.:</span>
+                <span className="font-mono tracking-wider">{enlistmentCode || '…………………………'}</span>
               </div>
-              <div className="border border-black px-3 py-1.5 text-left inline-block">
-                <div className="flex gap-2">
-                  <span className="font-bold w-24 shrink-0">PAN No.:</span>
-                  <span className="font-mono tracking-wider">{data.panNo || '…………………………'}</span>
-                </div>
-                <div className="flex gap-2">
-                  <span className="font-bold w-24 shrink-0">GST IN No.:</span>
-                  <span className="font-mono tracking-wider">{data.gstNo || '…………………………'}</span>
-                </div>
-                <div className="flex gap-2">
-                  <span className="font-bold w-24 shrink-0">Mob No.:</span>
-                  <span>{data.phone || '…………………………'}</span>
-                </div>
+              <div className="flex gap-2">
+                <span className="font-bold w-24 shrink-0">PAN No.:</span>
+                <span className="font-mono tracking-wider">{data.panNo || '…………………………'}</span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-bold w-24 shrink-0">GST IN No.:</span>
+                <span className="font-mono tracking-wider">{data.gstNo || '…………………………'}</span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-bold w-24 shrink-0">Mob No.:</span>
+                <span>{data.phone || '…………………………'}</span>
               </div>
             </div>
             {/* Right: Seal / Emblem placeholder */}
