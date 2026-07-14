@@ -228,11 +228,12 @@ function buildStandaloneHtml(d: DocumentData): string {
   </table>
 
   <div style="font-size:11px;">
-    <div><b>No:-</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Date:-</b> ${esc(d.signatureDate)}</div>
+    <div><b>No:-</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Date:-</b> ${esc(d.signatureDate)}</div>
     <div style="margin-top:4px;"><b>Copy Submitted to:-</b></div>
     <div style="margin-top:3px;line-height:1.7;">${copyHtml}</div>
-    <div style="text-align:right;margin-top:10px;font-weight:bold;">
-      P.W.D. District Div.- II Udaipur
+    <div style="text-align:right;margin-top:10px;">
+      <div style="font-weight:bold;">Executive Engineer</div>
+      <div style="font-weight:bold;">P.W.D. District Div.- II Udaipur</div>
     </div>
   </div>
 </div>
@@ -688,7 +689,7 @@ export default function DocumentGenerator() {
 
           {/* Copy Submitted To */}
           <div className="text-[11px]">
-            <div className="flex gap-8">
+            <div className="flex gap-16">
               <span className="font-bold">No:-</span>
               <span><span className="font-bold">Date:-</span> {data.signatureDate}</span>
             </div>
@@ -702,7 +703,10 @@ export default function DocumentGenerator() {
                 </div>
               ))}
             </div>
-            <div className="text-right font-bold mt-3">P.W.D. District Div.- II Udaipur</div>
+            <div className="text-right mt-3">
+              <div className="font-bold">Executive Engineer</div>
+              <div className="font-bold">P.W.D. District Div.- II Udaipur</div>
+            </div>
           </div>
 
         </div>
