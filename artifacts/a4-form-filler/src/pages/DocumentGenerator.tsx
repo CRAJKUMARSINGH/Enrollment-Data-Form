@@ -103,7 +103,7 @@ function getTableRows(d: DocumentData): TableRowSpec[] {
     { no: '1', label: 'Name of Contract/Firm', value: d.contractorName, bold: true },
     { no: '',  label: '(i) Full Address', value: d.address },
     { no: '',  label: '(ii) E-Mail-ID', value: d.email },
-    { no: '',  label: '(iii) Phone Nos. Land Line Mobile', value: d.phone },
+    { no: '',  label: '(iii) Phone Nos. -Land Line/ Mobile', value: d.phone },
     { no: '2', label: 'Enlistment Code', value: code, bold: true },
     { no: '3', label: 'Class of Enlistment', value: d.classOfEnlistment },
     { no: '4', label: 'Status of Enlistment', value: d.statusOfEnlistment },
