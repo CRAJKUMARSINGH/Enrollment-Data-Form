@@ -462,45 +462,10 @@ export default function DocumentGenerator() {
                 Enlistment Details
               </p>
 
-              <Field label="Class of Enlistment">
-                <Input
-                  value={data.classOfEnlistment}
-                  onChange={(e) => update('classOfEnlistment', e.target.value)}
-                  className="text-sm h-9"
-                />
-              </Field>
-
               <Field label="Status of Enlistment">
                 <Input
                   value={data.statusOfEnlistment}
                   onChange={(e) => update('statusOfEnlistment', e.target.value)}
-                  className="text-sm h-9"
-                />
-              </Field>
-
-              <Field label="Status of Firm">
-                <Input
-                  value={data.statusOfFirm}
-                  onChange={(e) => update('statusOfFirm', e.target.value)}
-                  placeholder="NA"
-                  className="text-sm h-9"
-                />
-              </Field>
-
-              <Field label="Name of Partners / Directors / Proprietors">
-                <Textarea
-                  value={data.partners}
-                  onChange={(e) => update('partners', e.target.value)}
-                  placeholder="NA"
-                  className="text-sm min-h-12 resize-none"
-                />
-              </Field>
-
-              <Field label="Name of person holding Power of Attorney">
-                <Input
-                  value={data.powerOfAttorney}
-                  onChange={(e) => update('powerOfAttorney', e.target.value)}
-                  placeholder="NA"
                   className="text-sm h-9"
                 />
               </Field>
