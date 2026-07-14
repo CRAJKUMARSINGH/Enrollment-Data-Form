@@ -221,19 +221,19 @@ function buildStandaloneHtml(d: DocumentData): string {
       <td style="border:none;"></td>
       <td style="border:none;width:220px;text-align:center;">
         <div style="height:36px;"></div>
-        <div style="font-weight:bold;">Executive Engineer</div>
-        <div style="font-weight:bold;">P.W.D. District Div.- II Udaipur</div>
+        <div>Executive Engineer</div>
+        <div>P.W.D. District Div.- II Udaipur</div>
       </td>
     </tr>
   </table>
 
   <div style="font-size:11px;">
-    <div><b>No:-</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Date:-</b> ${esc(d.signatureDate)}</div>
-    <div style="margin-top:4px;"><b>Copy Submitted to:-</b></div>
+    <div>No:-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Date:- ${esc(d.signatureDate)}</div>
+    <div style="margin-top:4px;">Copy Submitted to:-</div>
     <div style="margin-top:3px;line-height:1.7;">${copyHtml}</div>
     <div style="text-align:right;margin-top:10px;">
-      <div style="font-weight:bold;">Executive Engineer</div>
-      <div style="font-weight:bold;">P.W.D. District Div.- II Udaipur</div>
+      <div>Executive Engineer</div>
+      <div>P.W.D. District Div.- II Udaipur</div>
     </div>
   </div>
 </div>
@@ -584,32 +584,28 @@ export default function DocumentGenerator() {
 
           {/* Signature Block */}
           <div className="flex justify-end mb-3">
-            <div className="text-center w-[220px]">
+            <div className="text-center w-[220px] text-[11px]">
               <div className="h-10"></div>
-              <div className="font-bold leading-snug">Executive Engineer</div>
-              <div className="font-bold leading-snug">P.W.D. District Div.- II Udaipur</div>
+              <div className="leading-snug">Executive Engineer</div>
+              <div className="leading-snug">P.W.D. District Div.- II Udaipur</div>
             </div>
           </div>
 
           {/* Copy Submitted To */}
           <div className="text-[11px]">
             <div className="flex gap-16">
-              <span className="font-bold">No:-</span>
-              <span><span className="font-bold">Date:-</span> {data.signatureDate}</span>
+              <span>No:-</span>
+              <span>Date:- {data.signatureDate}</span>
             </div>
-            <div className="font-bold mt-2 mb-1">Copy Submitted to:-</div>
+            <div className="mt-2 mb-1">Copy Submitted to:-</div>
             <div className="leading-[1.7]">
               {getCopyItems(data).map((item, i) => (
-                <div key={i}>
-                  {i + 1}){' '}
-                  {/* Copy 4 is the applicant's copy — highlight it slightly */}
-                  {i === 3 ? <span className="font-semibold">{item}</span> : item}
-                </div>
+                <div key={i}>{i + 1}) {item}</div>
               ))}
             </div>
             <div className="text-right mt-3">
-              <div className="font-bold">Executive Engineer</div>
-              <div className="font-bold">P.W.D. District Div.- II Udaipur</div>
+              <div>Executive Engineer</div>
+              <div>P.W.D. District Div.- II Udaipur</div>
             </div>
           </div>
 
