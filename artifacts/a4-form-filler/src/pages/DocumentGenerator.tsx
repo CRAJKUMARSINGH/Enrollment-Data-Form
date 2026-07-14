@@ -100,7 +100,7 @@ type TableRowSpec = { no: string; label: string; value: string; bold?: boolean }
 function getTableRows(d: DocumentData): TableRowSpec[] {
   const code = formatEnlistmentCode(d.enlistmentSerial, d.fiscalYear);
   return [
-    { no: '1', label: 'Name of Contract/Firm', value: d.contractorName, bold: true },
+    { no: '1', label: 'Name of Contract/Firm', value: d.contractorName ? `M/s. ${d.contractorName}` : '', bold: true },
     { no: '',  label: '(i) Full Address', value: d.address },
     { no: '',  label: '(ii) E-Mail-ID', value: d.email },
     { no: '',  label: '(iii) Phone Nos. -Land Line/ Mobile', value: d.phone },
@@ -362,7 +362,7 @@ export default function DocumentGenerator() {
                 <Input
                   value={data.contractorName}
                   onChange={(e) => update('contractorName', e.target.value)}
-                  placeholder="जैसे: M/S हेतल एंटरप्राइजेज"
+                  placeholder="जैसे: हेतल एंटरप्राइजेज (M/s. अपने आप जुड़ेगा)"
                   className="h-10"
                 />
               </Field>
