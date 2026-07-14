@@ -82,7 +82,7 @@ const defaultData: DocumentData = {
   fiscalYear: FISCAL_YEAR,
 
   classOfEnlistment: '"D" Class for Civil Work',
-  statusOfEnlistment: '(TEMPORARY) VALIDITY FOR ONE YEAR',
+  statusOfEnlistment: 'TEMPORARY -VALIDITY FOR ONE YEAR',
   statusOfFirm: 'NA',
   partners: 'NA',
   powerOfAttorney: 'NA',
