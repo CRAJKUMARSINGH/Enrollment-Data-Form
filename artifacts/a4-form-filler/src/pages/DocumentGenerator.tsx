@@ -104,7 +104,7 @@ function getTableRows(d: DocumentData): TableRowSpec[] {
     { no: '',  label: '(i) Full Address', value: d.address },
     { no: '',  label: '(ii) E-Mail-ID', value: d.email },
     { no: '',  label: '(iii) Phone Nos. -Land Line/ Mobile', value: d.phone },
-    { no: '2', label: 'Enlistment Code', value: code, bold: true },
+    { no: '2', label: 'Registration Number', value: code, bold: true },
     { no: '3', label: 'Class of Enlistment', value: d.classOfEnlistment },
     { no: '4', label: 'Status of Enlistment', value: d.statusOfEnlistment },
     { no: '5', label: 'Status of Firm', value: d.statusOfFirm },
@@ -416,13 +416,13 @@ export default function DocumentGenerator() {
               </Field>
             </section>
 
-            {/* ── STEP 2: Enlistment Code ── */}
+            {/* ── STEP 2: Registration Number ── */}
             <section className="space-y-3">
               <div className="flex items-center gap-2 border-b pb-1.5">
                 <span className="bg-primary text-primary-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">2</span>
                 <div>
                   <p className="text-sm font-bold leading-none">सूचीबद्धता क्रमांक</p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">Enlistment Code</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">Registration Number</p>
                 </div>
               </div>
 
