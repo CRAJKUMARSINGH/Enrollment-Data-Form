@@ -225,7 +225,7 @@ function buildStandaloneHtml(d: DocumentData): string {
     </tr>
   </table>
 
-  <div style="font-size:11px;">
+  <div style="font-size:12px;">
     <div>No:-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Date:- ${esc(d.signatureDate)}</div>
     <div style="margin-top:4px;">Copy Submitted to:-</div>
     <div style="margin-top:3px;line-height:1.7;">${copyHtml}</div>
@@ -582,7 +582,7 @@ export default function DocumentGenerator() {
 
           {/* Signature Block */}
           <div className="flex justify-end mb-3">
-            <div className="text-center w-[220px] text-[11px]">
+            <div className="text-center w-[220px]">
               <div className="h-10"></div>
               <div className="leading-snug">Executive Engineer</div>
               <div className="leading-snug">P.W.D. District Div.- II Udaipur</div>
@@ -590,7 +590,7 @@ export default function DocumentGenerator() {
           </div>
 
           {/* Copy Submitted To */}
-          <div className="text-[11px]">
+          <div>
             <div className="flex gap-16">
               <span>No:-</span>
               <span>Date:- {data.signatureDate}</span>
