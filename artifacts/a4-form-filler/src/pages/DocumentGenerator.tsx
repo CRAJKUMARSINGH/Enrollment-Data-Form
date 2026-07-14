@@ -90,7 +90,7 @@ const defaultData: DocumentData = {
   techPersonnel: 'NA',
   securityDeposited: 'NA',
   prevEnlistmentRef: 'NA',
-  taxClearance: 'Shall be produced every year by the end of September month.',
+  taxClearance: 'Shall be produced every year by the end of September.',
 
   signatureDate: '',
 };
